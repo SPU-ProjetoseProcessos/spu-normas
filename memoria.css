@@ -1,0 +1,185 @@
+/* Protótipo no visual do MemóriaSPU (decisão do Juarez, 17/12/2026: "o mais fiel possível àquele design").
+   Valores lidos no código do site em 17/12/2026: tema tema-memoria-spu 1.42.0 (filho do Blocksy) e
+   uploads/blocksy/css/global.css. Nada estimado por captura de tela.
+   Também redefine os tokens do epp.css, para a busca de normas (que usa o epp.css) sair com as cores do site. */
+
+:root, :root[data-theme] {
+  /* paleta do tema (--theme-palette-color-N) */
+  --ms-azul: #1351b4;          /* palette-color-1 e 10: link, ícone, destaque */
+  --ms-azul-hover: #1557c2;    /* 2: link sob o cursor */
+  --ms-texto: #1B2433;         /* 3: texto */
+  --ms-titulo: #071D41;        /* 4: títulos, menu, botão, rodapé */
+  --ms-borda: #dce3ec;         /* 5 e 13 */
+  --ms-azul-claro: #e8f0fc;    /* 6 e 11: fundo do ícone, cartão sob o cursor */
+  --ms-fundo-claro: #f2f6fb;   /* 7 e 14: seção de fundo claro */
+  --ms-azul-escuro: #0C326F;   /* 9: botão sob o cursor */
+  --ms-cinza: #5b6577;         /* 12: texto secundário */
+  --ms-laranja: #E8833A;       /* 16: a linha sob os títulos */
+  --ms-laranja-claro: #FDF1E7; /* 17 */
+
+  /* tokens do epp.css, com os valores do site: só o tema claro, como o site */
+  --fundo: #ffffff; --papel: #ffffff; --papel-2: var(--ms-fundo-claro); --zebra: var(--ms-fundo-claro);
+  --tinta: var(--ms-texto); --tinta-fraca: var(--ms-cinza);
+  --marca: var(--ms-azul); --marca-clara: var(--ms-azul-hover); --marca-fraca: var(--ms-azul-claro);
+  --marca-tinta: #ffffff; --marca-escura: var(--ms-azul-escuro);
+  --linha: var(--ms-borda); --linha-forte: #c4ccd6;
+  --raio: 6px; --raio-cartao: 10px;
+  --larg-max: 1200px;
+  --sombra: none;
+  --fonte-ui: "Raleway", system-ui, sans-serif; --fonte-titulo: "Raleway", system-ui, sans-serif;
+  color-scheme: light;
+}
+
+body { font: 16px/1.65 var(--fonte-ui); color: var(--ms-texto); background: #fff; }
+a { color: var(--ms-azul); }
+a:hover { color: var(--ms-azul-hover); }
+.ms-env { max-width: 1200px; margin-inline: auto; padding-inline: max(16px, 6vw - 40px); }
+@media (min-width: 1360px) { .ms-env { padding-inline: 0; } }
+
+/* ---------- cabeçalho: faixa gov.br e linha da marca ---------- */
+.ms-gov { border-bottom: 1px solid var(--ms-borda); background: #fff; }
+.ms-gov .ms-env { display: flex; align-items: center; gap: 16px; min-height: 56px; }
+.ms-gov img { height: 32px; width: auto; display: block; }
+.ms-gov .ms-divisor { align-self: stretch; margin-block: 14px; border-right: 1px solid #ccc; }
+.ms-gov .ms-orgao { font-size: 14px; font-weight: 500; color: var(--ms-texto); }
+.ms-entrar { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600;
+  color: #fff !important; background: var(--ms-azul); border-radius: 100em; padding: 7px 18px; text-decoration: none; }
+.ms-entrar:hover { background: var(--ms-azul-escuro); }
+.ms-principal { background: #fff; border-bottom: 1px solid var(--ms-borda); position: sticky; top: 0; z-index: 30; }
+.ms-principal .ms-env { display: flex; align-items: center; gap: 24px; min-height: 76px; flex-wrap: wrap; }
+.ms-logo img { height: 56px; width: auto; display: block; }   /* o tema limita a 62px */
+.ms-menu { margin-left: auto; display: flex; gap: 4px; flex-wrap: wrap; }
+.ms-menu details { position: relative; }
+.ms-menu summary { list-style: none; cursor: pointer; font-size: 16px; font-weight: 600; color: var(--ms-titulo);
+  padding: 8px 12px; border-radius: 8px; display: inline-flex; align-items: center; gap: 6px; }
+.ms-menu summary::-webkit-details-marker { display: none; }
+.ms-menu summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translateY(-3px); }
+.ms-menu summary:hover, .ms-menu details[open] summary { background: var(--ms-fundo-claro); }
+.ms-sub { position: absolute; right: 0; top: calc(100% + 8px); min-width: 300px; padding: 8px; background: #fff;
+  border: 1px solid var(--ms-borda); border-radius: 10px; box-shadow: 0 8px 22px rgba(19, 81, 180, .14);
+  display: flex; flex-direction: column; z-index: 40; }
+.ms-sub a { font-size: 14px; color: var(--ms-titulo); text-decoration: none; padding: 8px 12px; border-radius: 6px; }
+.ms-sub a:hover { background: var(--ms-azul-claro); color: var(--ms-titulo); }
+.ms-sub .ms-grupo { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ms-cinza); padding: 10px 12px 2px; }
+
+/* ---------- a linha laranja sob os títulos (estilo "linha-inferior" do tema) ---------- */
+.ms-linha::after { content: ""; display: block; width: 56px; height: 4px; margin-top: 12px; background: var(--ms-laranja); border-radius: 2px; }
+
+/* ---------- faixa azul com o título, reduzida (Juarez, 17/12/2026) ----------
+   No site, a faixa tem uma foto de banco de imagens (licenciada, não copiada). Aqui, a marca d'água é a imagem da
+   exposição "Fazenda Nacional Santa Cruz", do próprio acervo, carregada do endereço do site, sob o azul do tema. */
+.ms-faixa { position: relative; overflow: hidden; color: #fff; background: var(--ms-titulo); }
+.ms-faixa::before { content: ""; position: absolute; inset: 0;
+  background: url("https://memoria-spu.gestao.gov.br/wp-content/uploads/2024/01/Prancheta-3-2.png") center 40% / cover no-repeat;
+  filter: grayscale(1) contrast(1.15); opacity: .22; mix-blend-mode: screen; }
+.ms-faixa::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(100deg, rgba(7, 29, 65, .92) 0%, rgba(12, 50, 111, .78) 55%, rgba(19, 81, 180, .70) 100%); }
+.ms-faixa .ms-env { position: relative; z-index: 1; min-height: 92px; padding-block: 18px; display: flex; align-items: center;
+  justify-content: space-between; gap: 14px 40px; flex-wrap: wrap; }
+.ms-faixa h1 { margin: 0; color: #fff; font-weight: 700; font-size: clamp(22px, 2.2vw, 28px); line-height: 1.15; letter-spacing: .01em; }
+.ms-faixa .ms-linha::after { margin-top: 8px; }
+.ms-botao-acervo { display: inline-flex; align-items: center; gap: .4em; font-size: 15px; font-weight: 700; text-decoration: none;
+  color: var(--ms-texto) !important; background: #ee9452e6; border: 1px solid #f7c29a; border-radius: 10px; padding: 8px 20px; min-height: 38px; }
+.ms-botao-acervo:hover { background: var(--ms-laranja); }
+.ms-botao-acervo svg { width: 1.15em; height: 1.15em; fill: currentColor; }
+/* ---------- seções ---------- */
+.ms-secao { padding-block: 56px; }
+.ms-secao.ms-clara { background: var(--ms-fundo-claro); }
+.ms-secao h2 { margin: 0 0 20px; color: var(--ms-titulo); font-weight: 800; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.2; letter-spacing: -1.2px; }
+.ms-secao .ms-legenda { margin: 0 0 18px; color: var(--ms-cinza); }
+
+/* ---------- cartões clicáveis (estilo "cartao-clicavel" do tema) ---------- */
+.ms-grade { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 12px; }
+.ms-grade > .c4 { grid-column: span 4; }
+.ms-grade > .c3 { grid-column: span 3; }
+.ms-cartao { position: relative; background: #fff; border: 1px solid var(--ms-borda); border-radius: 10px; padding: 14px 18px;
+  transition: border-color .15s, background-color .15s, box-shadow .2s, transform .2s; }
+.ms-cartao:hover, .ms-cartao:focus-within { border-color: var(--ms-azul); background: var(--ms-azul-claro); box-shadow: 0 8px 22px rgba(19, 81, 180, .14); transform: translateY(-2px); }
+.ms-cartao .ms-cab { display: flex; align-items: center; gap: 12px; }
+.ms-icone { flex: none; width: 36px; height: 36px; padding: 7px; border-radius: 8px; color: var(--ms-azul); background: var(--ms-azul-claro);
+  transition: color .15s, background-color .15s; }
+.ms-icone svg { width: 22px; height: 22px; display: block; fill: currentColor; }
+.ms-cartao:hover .ms-icone, .ms-cartao:focus-within .ms-icone { color: #fff; background: var(--ms-azul); }
+.ms-cartao h3 { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.3; }
+.ms-cartao h3 a { color: var(--ms-titulo); text-decoration: none; }
+.ms-cartao h3 a::after { content: ""; position: absolute; inset: 0; }
+.ms-cartao p { margin: 8px 0 0; font-size: 13px; line-height: 1.4; color: var(--ms-cinza); }
+.ms-cartao .ms-mais { position: relative; z-index: 1; display: inline-block; margin-top: 10px; font-size: 14px; font-weight: 600; }
+
+/* ---------- acervo histórico e exposições ---------- */
+.ms-acervo-topo { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 40px; flex-wrap: wrap; margin-bottom: 26px; }
+.ms-acervo-topo p { margin: 0; max-width: 62ch; color: var(--ms-cinza); }
+.ms-botao { display: inline-flex; align-items: center; gap: .4em; font-size: 15px; font-weight: 700; text-decoration: none;
+  color: #fff !important; background: var(--ms-titulo); border-radius: 10px; padding: 8px 20px; min-height: 38px; }
+.ms-botao:hover { background: var(--ms-azul-escuro); }
+.ms-botao svg { width: 1.15em; height: 1.15em; fill: currentColor; flex: none; }
+.ms-exposicoes h3.ms-sub-titulo { font-size: clamp(17px, 1.5vw, 19px); color: var(--ms-titulo); margin: 0 0 14px; display: flex; justify-content: space-between; align-items: baseline; }
+.ms-exposicoes h3.ms-sub-titulo a { font-size: 15px; font-weight: 600; }
+.ms-expo { position: relative; border: 1px solid var(--ms-borda); border-radius: 10px; overflow: hidden; background: #fff;
+  transition: border-color .15s, box-shadow .2s, transform .2s; display: flex; flex-direction: column; }
+.ms-expo:hover { border-color: var(--ms-azul); box-shadow: 0 8px 22px rgba(19, 81, 180, .14); transform: translateY(-2px); }
+.ms-expo img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: var(--ms-fundo-claro); }
+.ms-expo div { padding: 12px 16px 16px; }
+.ms-expo h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.3; }
+.ms-expo h4 a { color: var(--ms-titulo); text-decoration: none; }
+.ms-expo h4 a::after { content: ""; position: absolute; inset: 0; }
+.ms-expo p { margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--ms-cinza); }
+
+/* ---------- faixa "Outros portais" e rodapé azul-escuro ---------- */
+.ms-portais { background: var(--ms-azul-claro); border-top: 1px solid var(--ms-borda); }
+.ms-portais .ms-env { display: flex; align-items: center; gap: 10px 28px; flex-wrap: wrap; padding-block: 18px; }
+.ms-portais strong { color: var(--ms-titulo); font-size: 15px; }
+.ms-portais a { font-weight: 600; font-size: 15px; }
+.ms-rodape { background: var(--ms-titulo); color: #fff; }
+.ms-rodape .ms-env { padding-block: 42px; display: grid; grid-template-columns: 1.3fr repeat(3, 1fr); gap: 32px 64px; }
+.ms-rodape img { height: 30px; width: auto; display: block; margin-bottom: 14px; }
+.ms-rodape p { margin: 0; font-size: 14px; color: #c9d3e3; max-width: 34ch; }
+.ms-rodape h2 { margin: 0 0 12px; font-size: 16px; font-weight: 700; color: #fff; }
+.ms-rodape ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+.ms-rodape a { color: #fff; text-decoration: none; font-size: 14.5px; }
+.ms-rodape a:hover { color: #fff; text-decoration: underline; }
+.ms-rodape .ms-fonte { grid-column: 1 / -1; border-top: 1px solid rgba(255, 255, 255, .18); padding-top: 16px; font-size: 13px; color: #c9d3e3; max-width: none; }
+.ms-rodape .ms-fonte a { font-size: 13px; text-decoration: underline; }
+
+/* ---------- página da coleção (Legislação e normativos) ---------- */
+.ms-trilha { font-size: 13px; color: var(--ms-cinza); margin: 0 0 14px; }
+.ms-trilha a { color: var(--ms-cinza); text-decoration: none; }
+.ms-trilha a:hover { color: var(--ms-titulo); }
+.ms-colecao-topo { padding-block: 34px 26px; background: var(--ms-fundo-claro); border-bottom: 1px solid var(--ms-borda); }
+.ms-colecao-topo h1 { margin: 0; color: var(--ms-titulo); font-weight: 700; font-size: clamp(28px, 3vw, 38px); line-height: 1.1; }
+.ms-colecao-topo .ms-descricao { margin: 14px 0 0; color: var(--ms-cinza); max-width: 70ch; }
+.ms-colecao-topo .btn-texto { font-size: 15px; font-weight: 600; }
+/* a busca de normas (epp.css + pagina.css) com o acabamento do site */
+.ms-busca-normas main.env { padding-top: 26px; }
+.ms-busca-normas .cartao { box-shadow: none; border-radius: 10px; }
+.ms-busca-normas .norma h3 a { color: var(--ms-titulo); }
+.ms-busca-normas .norma h3 a:hover { color: var(--ms-azul); }
+.ms-busca-normas .filtros h2 { color: var(--ms-titulo); }
+.ms-busca-normas .btn-fraco { border-radius: 10px; }
+
+@media (max-width: 980px) {
+  .ms-grade > .c4, .ms-grade > .c3 { grid-column: span 6; }
+  .ms-rodape .ms-env { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .ms-grade > .c4, .ms-grade > .c3 { grid-column: span 12; }
+  .ms-gov .ms-orgao, .ms-gov .ms-divisor { display: none; }
+  .ms-menu { margin-left: 0; width: 100%; }
+  .ms-sub { right: auto; left: 0; }
+  .ms-rodape .ms-env { grid-template-columns: 1fr; }
+  .ms-menu summary { min-height: 44px; }
+}
+
+/* ---------- faixa escura da página da coleção (Juarez, 17/12/2026: só trilha e título, para ficar baixa) ---------- */
+.ms-faixa-colecao .ms-env { min-height: 0; padding-block: 16px 20px; }
+.ms-faixa-colecao .ms-trilha { margin: 0 0 6px; color: #c9d3e3; }
+.ms-faixa-colecao .ms-trilha a { color: #fff; }
+.ms-faixa-colecao .ms-trilha a:hover { color: #fff; text-decoration: underline; }
+/* "Como pesquisar" vira um ícone ao lado do rótulo da busca */
+.busca-topo { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.busca-topo .busca-rotulo { margin: 0; }
+.ajuda-icone { width: 26px; height: 26px; flex: none; border-radius: 50%; border: 1px solid var(--ms-azul); background: #fff; color: var(--ms-azul);
+  font: 700 14px/1 var(--fonte-ui); cursor: pointer; display: grid; place-items: center; }
+.ajuda-icone:hover { background: var(--ms-azul); color: #fff; }
+@media (max-width: 860px) { .ajuda-icone { width: 44px; height: 44px; } }

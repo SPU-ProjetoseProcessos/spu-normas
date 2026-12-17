@@ -1,172 +1,171 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SPU Normas</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Raleway:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="epp.css">
-<link rel="stylesheet" href="assets/pagina.css">
-<script src="assets/tema.js"></script>
+<title>MemóriaSPU</title>
+<!-- PROTÓTIPO (17/12/2026) da página inicial do MemóriaSPU, no visual do próprio site, sem busca na página inicial (decisão do Juarez, 17/12/2026).
+     Logotipos, imagens das exposições e textos vêm do site; os ícones são os Phosphor que o site usa, copiados do código dele. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Raleway:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="memoria.css">
 </head>
 <body>
-
-<header class="topo">
-  <div class="env">
-    <a class="marca" href="./">
-      <span class="marca-nome"><b>SPU</b><span>Normas</span></span>
-      <span class="marca-barras" aria-hidden="true">
-        <i style="height:9px;background:var(--marca-1)"></i>
-        <i style="height:15px;background:var(--marca-2)"></i>
-        <i style="height:20px;background:var(--marca-3)"></i>
-        <i style="height:13px;background:var(--marca-4)"></i>
-        <i style="height:7px;background:var(--marca-1)"></i>
-      </span>
-    </a>
-    <div class="modulo">
-      <strong>Legislação Patrimonial da União</strong>
-      <span>Secretaria do Patrimônio da União</span>
-    </div>
-    <div class="acoes-topo">
-      <button type="button" class="btn-topo" id="ajudaAbre">Como pesquisar</button>
-      <div class="tema" role="group" aria-label="Tema">
-        <button type="button" data-tema="light" aria-pressed="false">Claro</button>
-        <button type="button" data-tema="dark" aria-pressed="false">Escuro</button>
-        <button type="button" data-tema="auto" aria-pressed="true">Sistema</button>
-      </div>
-    </div>
-  </div>
+<header>
+  <div class="ms-gov"><div class="ms-env">
+    <img src="https://memoria-spu.dthspu.sistema.gov.br/wp-content/uploads/2026/06/govbr.webp" alt="gov.br"><span class="ms-divisor" aria-hidden="true"></span>
+    <span class="ms-orgao">Secretaria do Patrimônio da União</span>
+    <a class="ms-entrar" href="#" title="No protótipo, o botão não entra">Entrar com gov.br</a>
+  </div></div>
+  <div class="ms-principal"><div class="ms-env">
+    <a class="ms-logo" href="index.html"><img src="https://memoria-spu.gestao.gov.br/wp-content/uploads/2024/01/Logo-preto-2-e1793967190586.png" alt="MemóriaSPU"></a>
+    <nav class="ms-menu" aria-label="Menu principal">
+      <details><summary>Acervos</summary><div class="ms-sub">
+        <a href="https://memoria-spu.gestao.gov.br/acervo-historico/">Acervo Histórico</a>
+        <span class="ms-grupo">Repositório Institucional</span>
+        <a href="legislacao.html">Legislação e normativos</a>
+        <a href="https://memoria-spu.gestao.gov.br/colecoes/manifestacoes-da-consultoria-juridica-2/">Manifestações jurídicas (acesso restrito)</a>
+        <a href="https://memoria-spu.gestao.gov.br/acordos-de-cooperacao-tecnica-termos-de-execucao-descentralizada-projetos-pnud/">Instrumentos de Cooperação</a>
+        <a href="https://memoria-spu.gestao.gov.br/publicacoes-e-relatorios-institucionais/">Manuais, fluxos e procedimentos</a>
+        <a href="https://memoria-spu.gestao.gov.br/publicacoes-e-relatorios-institucionais-2/">Publicações e relatórios institucionais</a>
+        <a href="https://memoria-spu.gestao.gov.br/publicacoes/">Publicações técnico-científicas</a>
+        <a href="https://memoria-spu.gestao.gov.br/videos-e-apresentacoes/">Vídeos, cursos e apresentações</a>
+        <span class="ms-grupo">Exposições</span>
+        <a href="https://memoria-spu.gestao.gov.br/exposicoes/fazenda-nacional-santa-cruz/">Fazenda Nacional Santa Cruz</a>
+        <a href="https://memoria-spu.gestao.gov.br/exposicoes/lagoa-rodrigo-de-freitas/">Lagoa Rodrigo de Freitas</a>
+        <a href="https://memoria-spu.gestao.gov.br/exposicoes/livros-da-camara-escrituras-manuscritas/">Livros da Câmara: Escrituras Manuscritas</a>
+        <a href="https://memoria-spu.gestao.gov.br/exposicoes/regiao-portuaria-do-rio-de-janeiro/">Região Portuária do Rio de Janeiro</a>
+      </div></details>
+      <details><summary>Recursos</summary><div class="ms-sub">
+        <a href="https://memoria-spu.gestao.gov.br/glossario-spu/">Glossário SPU</a>
+        <a href="https://spu-projetoseprocessos.github.io/tabelas-taxonomicas-spu/#/">Taxonomias SPU</a>
+        <a href="https://spu-projetoseprocessos.github.io/SPUProcessos/">SPUProcessos</a>
+        <a href="https://spu-projetoseprocessos.github.io/cade-catalogo-solucoes-spu/">Catálogo de Soluções Digitais</a>
+      </div></details>
+      <details><summary>Sobre</summary><div class="ms-sub">
+        <a href="https://memoria-spu.gestao.gov.br/sobre/">Sobre a SPU</a>
+        <a href="https://memoria-spu.gestao.gov.br/sobre-o-memoria-spu/">Sobre o Memória SPU</a>
+      </div></details>
+      <details><summary>Ajuda</summary><div class="ms-sub">
+        <a href="https://memoria-spu.gestao.gov.br/perguntas-frequentes/">Perguntas Frequentes</a>
+        <a href="https://memoria-spu.gestao.gov.br/contato/">Contato</a>
+      </div></details>
+    </nav>
+  </div></div>
 </header>
+<main>
+  <section class="ms-faixa"><div class="ms-env">
+    <h1 class="ms-linha">Base de Conhecimento e Memória Institucional</h1>
+    <a class="ms-botao-acervo" href="#acervo-historico"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg>Acessar o Acervo Histórico</a>
+  </div></section>
 
-<main class="env">
-  <form class="busca cartao" id="form" role="search">
-    <label for="q" class="busca-rotulo">Pesquisar nas normas da SPU</label>
-    <div class="busca-caixa">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="q" type="search" autocomplete="off" spellcheck="false"
-             placeholder="Ex.: cessão de uso, 9.636, CUEM, inscrição de ocupação">
-      <button type="button" id="limparBusca" class="busca-limpar" aria-label="Limpar a busca" hidden>&times;</button>
+  <section class="ms-secao"><div class="ms-env">
+    <h2 id="repositorio-institucional" class="ms-linha">Repositório Institucional</h2>
+    <p class="ms-legenda">Escolha uma coleção para pesquisar</p>
+    <div class="ms-grade">
+      <div class="ms-cartao c4">
+        <div class="ms-cab"><span class="ms-icone"><svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M239.43,133l-32-80h0a8,8,0,0,0-9.16-4.84L136,62V40a8,8,0,0,0-16,0V65.58L54.26,80.19A8,8,0,0,0,48.57,85h0v.06L16.57,165a7.92,7.92,0,0,0-.57,3c0,23.31,24.54,32,40,32s40-8.69,40-32a7.92,7.92,0,0,0-.57-3L66.92,93.77,120,82V208H104a8,8,0,0,0,0,16h48a8,8,0,0,0,0-16H136V78.42L187,67.1,160.57,133a7.92,7.92,0,0,0-.57,3c0,23.31,24.54,32,40,32s40-8.69,40-32A7.92,7.92,0,0,0,239.43,133ZM56,184c-7.53,0-22.76-3.61-23.93-14.64L56,109.54l23.93,59.82C78.76,180.39,63.53,184,56,184Zm144-32c-7.53,0-22.76-3.61-23.93-14.64L200,77.54l23.93,59.82C222.76,148.39,207.53,152,200,152Z" /></svg></span><h3><a href="legislacao.html">Legislação e normativos</a></h3></div>
+        <p>Leis, decretos, portarias e instruções normativas sobre a gestão do patrimônio da União</p>
+      </div>
+      <div class="ms-cartao c4">
+        <div class="ms-cab"><span class="ms-icone"><svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,168Z" /></svg></span><h3><a href="https://memoria-spu.gestao.gov.br/colecoes/manifestacoes-da-consultoria-juridica-2/">Manifestações jurídicas (acesso restrito)</a></h3></div>
+        <p>Pareceres e notas da consultoria jurídica</p>
+      </div>
+      <div class="ms-cartao c4">
+        <div class="ms-cab"><span class="ms-icone"><svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M245.66,74.34l-32-32a8,8,0,0,0-11.32,11.32L220.69,72H208c-49.33,0-61.05,28.12-71.38,52.92-9.38,22.51-16.92,40.59-49.48,42.84a40,40,0,1,0,.1,16c43.26-2.65,54.34-29.15,64.14-52.69C161.41,107,169.33,88,208,88h12.69l-18.35,18.34a8,8,0,0,0,11.32,11.32l32-32A8,8,0,0,0,245.66,74.34ZM48,200a24,24,0,1,1,24-24A24,24,0,0,1,48,200Z" /></svg></span><h3><a href="https://memoria-spu.gestao.gov.br/publicacoes-e-relatorios-institucionais/">Manuais, fluxos e procedimentos</a></h3></div>
+        <p>Processos de trabalho da SPU</p>
+      </div>
+      <div class="ms-cartao c3">
+        <div class="ms-cab"><span class="ms-icone"><svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M254.3,107.91,228.78,56.85a16,16,0,0,0-21.47-7.15L182.44,62.13,130.05,48.27a8.14,8.14,0,0,0-4.1,0L73.56,62.13,48.69,49.7a16,16,0,0,0-21.47,7.15L1.7,107.9a16,16,0,0,0,7.15,21.47l27,13.51,55.49,39.63a8.06,8.06,0,0,0,2.71,1.25l64,16a8,8,0,0,0,7.6-2.1l55.07-55.08,26.42-13.21a16,16,0,0,0,7.15-21.46Zm-54.89,33.37L165,113.72a8,8,0,0,0-10.68.61C136.51,132.27,116.66,130,104,122L147.24,80h31.81l27.21,54.41ZM41.53,64,62,74.22,36.43,125.27,16,115.06Zm116,119.13L99.42,168.61l-49.2-35.14,28-56L128,64.28l9.8,2.59-45,43.68-.08.09a16,16,0,0,0,2.72,24.81c20.56,13.13,45.37,11,64.91-5L188,152.66Zm62-57.87-25.52-51L214.47,64,240,115.06Zm-87.75,92.67a8,8,0,0,1-7.75,6.06,8.13,8.13,0,0,1-1.95-.24L80.41,213.33a7.89,7.89,0,0,1-2.71-1.25L51.35,193.26a8,8,0,0,1,9.3-13l25.11,17.94L126,208.24A8,8,0,0,1,131.82,217.94Z" /></svg></span><h3><a href="https://memoria-spu.gestao.gov.br/acordos-de-cooperacao-tecnica-termos-de-execucao-descentralizada-projetos-pnud/">Instrumentos de Cooperação</a></h3></div>
+        <p>Acordos, TEDs e projetos PNUD</p>
+      </div>
+      <div class="ms-cartao c3">
+        <div class="ms-cab"><span class="ms-icone"><svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M208,24H72A32,32,0,0,0,40,56V224a8,8,0,0,0,8,8H192a8,8,0,0,0,0-16H56a16,16,0,0,1,16-16H208a8,8,0,0,0,8-8V32A8,8,0,0,0,208,24Zm-8,160H72a31.82,31.82,0,0,0-16,4.29V56A16,16,0,0,1,72,40H200Z" /></svg></span><h3><a href="https://memoria-spu.gestao.gov.br/publicacoes/">Publicações técnico-científicas</a></h3></div>
+        <p>Artigos, estudos e pesquisas</p>
+      </div>
+      <div class="ms-cartao c3">
+        <div class="ms-cab"><span class="ms-icone"><svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M232,208a8,8,0,0,1-8,8H32a8,8,0,0,1-8-8V48a8,8,0,0,1,16,0v94.37L90.73,98a8,8,0,0,1,10.07-.38l58.81,44.11L218.73,90a8,8,0,1,1,10.54,12l-64,56a8,8,0,0,1-10.07.38L96.39,114.29,40,163.63V200H224A8,8,0,0,1,232,208Z" /></svg></span><h3><a href="https://memoria-spu.gestao.gov.br/publicacoes-e-relatorios-institucionais-2/">Publicações e relatórios institucionais</a></h3></div>
+        <p>Relatórios de gestão e balanços</p>
+      </div>
+      <div class="ms-cartao c3">
+        <div class="ms-cab"><span class="ms-icone"><svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M208,40H48A24,24,0,0,0,24,64V176a24,24,0,0,0,24,24H208a24,24,0,0,0,24-24V64A24,24,0,0,0,208,40Zm8,136a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V64a8,8,0,0,1,8-8H208a8,8,0,0,1,8,8Zm-48,48a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,224Zm-3.56-110.66-48-32A8,8,0,0,0,104,88v64a8,8,0,0,0,12.44,6.66l48-32a8,8,0,0,0,0-13.32ZM120,137.05V103l25.58,17Z" /></svg></span><h3><a href="https://memoria-spu.gestao.gov.br/videos-e-apresentacoes/">Vídeos, cursos e apresentações</a></h3></div>
+        <p>Eventos, aulas e apresentações</p>
+      </div>
     </div>
-    <fieldset class="busca-onde">
-      <legend>Buscar em</legend>
-      <label><input type="radio" name="campo" value="" checked> Tudo</label>
-      <label><input type="radio" name="campo" value="t"> Título</label>
-      <label><input type="radio" name="campo" value="e"> Ementa</label>
-      <label><input type="radio" name="campo" value="ass"> Assunto</label>
-    </fieldset>
-  </form>
+  </div></section>
 
-  <p id="carregando" class="carregando">Carregando as normas…</p>
+  <section class="ms-secao ms-clara"><div class="ms-env">
+    <h2 class="ms-linha">Recursos</h2>
+    <div class="ms-grade">
+      <div class="ms-cartao c3">
+        <div class="ms-cab"><span class="ms-icone"><svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M254.3,107.91,228.78,56.85a16,16,0,0,0-21.47-7.15L182.44,62.13,130.05,48.27a8.14,8.14,0,0,0-4.1,0L73.56,62.13,48.69,49.7a16,16,0,0,0-21.47,7.15L1.7,107.9a16,16,0,0,0,7.15,21.47l27,13.51,55.49,39.63a8.06,8.06,0,0,0,2.71,1.25l64,16a8,8,0,0,0,7.6-2.1l55.07-55.08,26.42-13.21a16,16,0,0,0,7.15-21.46Zm-54.89,33.37L165,113.72a8,8,0,0,0-10.68.61C136.51,132.27,116.66,130,104,122L147.24,80h31.81l27.21,54.41ZM41.53,64,62,74.22,36.43,125.27,16,115.06Zm116,119.13L99.42,168.61l-49.2-35.14,28-56L128,64.28l9.8,2.59-45,43.68-.08.09a16,16,0,0,0,2.72,24.81c20.56,13.13,45.37,11,64.91-5L188,152.66Zm62-57.87-25.52-51L214.47,64,240,115.06Zm-87.75,92.67a8,8,0,0,1-7.75,6.06,8.13,8.13,0,0,1-1.95-.24L80.41,213.33a7.89,7.89,0,0,1-2.71-1.25L51.35,193.26a8,8,0,0,1,9.3-13l25.11,17.94L126,208.24A8,8,0,0,1,131.82,217.94Z" /></svg></span><h3><a href="https://memoria-spu.gestao.gov.br/glossario-spu/">Glossário SPU</a></h3></div>
+        <p>Termos, definições sobre gestão patrimonial imobiliária</p>
+      </div>
+      <div class="ms-cartao c3">
+        <div class="ms-cab"><span class="ms-icone"><svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M176,152h32a16,16,0,0,0,16-16V104a16,16,0,0,0-16-16H176a16,16,0,0,0-16,16v8H88V80h8a16,16,0,0,0,16-16V32A16,16,0,0,0,96,16H64A16,16,0,0,0,48,32V64A16,16,0,0,0,64,80h8V192a24,24,0,0,0,24,24h64v8a16,16,0,0,0,16,16h32a16,16,0,0,0,16-16V192a16,16,0,0,0-16-16H176a16,16,0,0,0-16,16v8H96a8,8,0,0,1-8-8V128h72v8A16,16,0,0,0,176,152ZM64,32H96V64H64ZM176,192h32v32H176Zm0-88h32v32H176Z" /></svg></span><h3><a href="https://spu-projetoseprocessos.github.io/tabelas-taxonomicas-spu/#/">Taxonomias SPU</a></h3></div>
+        <p>Vocabulários e categorias que organizam o acervo da SPU</p>
+      </div>
+      <div class="ms-cartao c3">
+        <div class="ms-cab"><span class="ms-icone"><svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M224,128a8,8,0,0,1-8,8H128a8,8,0,0,1,0-16h88A8,8,0,0,1,224,128ZM128,72h88a8,8,0,0,0,0-16H128a8,8,0,0,0,0,16Zm88,112H128a8,8,0,0,0,0,16h88a8,8,0,0,0,0-16ZM82.34,42.34,56,68.69,45.66,58.34A8,8,0,0,0,34.34,69.66l16,16a8,8,0,0,0,11.32,0l32-32A8,8,0,0,0,82.34,42.34Zm0,64L56,132.69,45.66,122.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32,0l32-32a8,8,0,0,0-11.32-11.32Zm0,64L56,196.69,45.66,186.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32,0l32-32a8,8,0,0,0-11.32-11.32Z" /></svg></span><h3><a href="https://spu-projetoseprocessos.github.io/SPUProcessos/">SPUProcessos</a></h3></div>
+        <p>Acesse os fluxos dos processos de trabalho</p>
+      </div>
+      <div class="ms-cartao c3">
+        <div class="ms-cab"><span class="ms-icone"><svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M208,40H48A24,24,0,0,0,24,64V176a24,24,0,0,0,24,24h72v16H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16H136V200h72a24,24,0,0,0,24-24V64A24,24,0,0,0,208,40ZM48,56H208a8,8,0,0,1,8,8v80H40V64A8,8,0,0,1,48,56ZM208,184H48a8,8,0,0,1-8-8V160H216v16A8,8,0,0,1,208,184Z" /></svg></span><h3><a href="https://spu-projetoseprocessos.github.io/cade-catalogo-solucoes-spu/">Soluções digitais da SPU</a></h3></div>
+        <p>Sistemas e ferramentas de tecnologia da informação</p>
+      </div>
+      <div class="ms-cartao c12" style="grid-column: 1 / -1">
+        <div class="ms-cab"><span class="ms-icone"><svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M251.76,88.94l-120-64a8,8,0,0,0-7.52,0l-120,64a8,8,0,0,0,0,14.12L32,117.87v48.42a15.91,15.91,0,0,0,4.06,10.65C49.16,191.53,78.51,216,128,216a130,130,0,0,0,48-8.76V240a8,8,0,0,0,16,0V199.51a115.63,115.63,0,0,0,27.94-22.57A15.91,15.91,0,0,0,224,166.29V117.87l27.76-14.81a8,8,0,0,0,0-14.12ZM128,200c-43.27,0-68.72-21.14-80-33.71V126.4l76.24,40.66a8,8,0,0,0,7.52,0L176,143.47v46.34C163.4,195.69,147.52,200,128,200Zm80-33.75a97.83,97.83,0,0,1-16,14.25V134.93l16-8.53ZM188,118.94l-.22-.13-56-29.87a8,8,0,0,0-7.52,14.12L171,128l-43,22.93L25,96,128,41.07,231,96Z" /></svg></span><h3><a href="https://www.escolavirtual.gov.br/programas/gestao-de-imoveis-publicos">Programa de Desenvolvimento Profissional em Gestão de Imóveis Públicos</a></h3></div>
+        <p>Cursos autoinstrucionais na Escola Virtual.Gov. com certificação por eixo.</p><a class="ms-mais" href="https://www.escolavirtual.gov.br/programas/gestao-de-imoveis-publicos">Conheça o programa</a>
+      </div>
+    </div>
+  </div></section>
 
-  <div class="layout" id="pagina" hidden>
-    <aside class="filtros cartao" id="filtros" aria-label="Filtros">
-      <div class="filtros-topo">
-        <h2>Filtros</h2>
-        <button type="button" class="btn-texto" id="limparFiltros" hidden>Limpar filtros</button>
+  <section class="ms-secao"><div class="ms-env">
+    <div class="ms-acervo-topo">
+      <div><h2 id="acervo-historico" class="ms-linha">Acervo Histórico</h2>
+        <p>A história fundiária do Brasil, do período colonial aos dias atuais: registros da ocupação e do uso das terras e imóveis do país</p></div>
+      <a class="ms-botao" href="https://memoria-spu.gestao.gov.br/acervo-historico/"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg>Explorar o acervo com filtros</a>
+    </div>
+    <div class="ms-exposicoes">
+      <h3 class="ms-sub-titulo">Exposições do acervo <a href="https://memoria-spu.gestao.gov.br/exposicoes/">Ver todas</a></h3>
+      <div class="ms-grade">
+      <div class="ms-expo c3"><img src="https://memoria-spu.gestao.gov.br/wp-content/uploads/2024/01/Prancheta-3-2.png" alt="" loading="lazy">
+        <div><h4><a href="https://memoria-spu.gestao.gov.br/exposicoes/fazenda-nacional-santa-cruz/">Fazenda Nacional Santa Cruz</a></h4><p>Da sesmaria de 1556 ao inventário de 1779: a história de um dos maiores complexos agropecuários da América portuguesa.</p></div></div>
+      <div class="ms-expo c3"><img src="https://memoria-spu.gestao.gov.br/wp-content/uploads/2024/01/Prancheta-2-2.png" alt="" loading="lazy">
+        <div><h4><a href="https://memoria-spu.gestao.gov.br/exposicoes/lagoa-rodrigo-de-freitas/">Lagoa Rodrigo de Freitas</a></h4><p>Localizada na Zona Sul do Rio de Janeiro, a Lagoa Rodrigo de Freitas é um dos principais cartões-postais da capital fluminense.</p></div></div>
+      <div class="ms-expo c3"><img src="https://memoria-spu.gestao.gov.br/wp-content/uploads/2024/01/Prancheta-5-3.png" alt="" loading="lazy">
+        <div><h4><a href="https://memoria-spu.gestao.gov.br/exposicoes/livros-da-camara-escrituras-manuscritas/">Livros da Câmara: Escrituras Manuscritas</a></h4><p>Escrituras do patrimônio fundiário nacional que registram a história da ocupação e o uso de terras e imóveis.</p></div></div>
+      <div class="ms-expo c3"><img src="https://memoria-spu.gestao.gov.br/wp-content/uploads/2024/01/planta_regiao-portuaria_banner-scaled.jpg" alt="" loading="lazy">
+        <div><h4><a href="https://memoria-spu.gestao.gov.br/exposicoes/regiao-portuaria-do-rio-de-janeiro/">Região Portuária do Rio de Janeiro</a></h4><p>A história do Brasil passa pela história do porto do Rio de Janeiro. Conheça a região portuária do Rio por meio de processos, plantas e mapas dos séculos XIX e XX.</p></div></div>
       </div>
-      <fieldset class="marcas" id="sit"><legend>Situação</legend><div class="marcas-opcoes aberta" data-marcas="sit"></div></fieldset>
-      <div class="suspenso" data-lista="tipo">
-        <span class="suspenso-rotulo" id="rot-tipo">Tipo de norma</span>
-        <button type="button" class="suspenso-botao" aria-expanded="false" aria-controls="painel-tipo" aria-labelledby="rot-tipo valor-tipo">
-          <span class="suspenso-valor" id="valor-tipo">Todos</span><span class="suspenso-seta" aria-hidden="true"></span>
-        </button>
-        <div class="suspenso-painel" id="painel-tipo" hidden>
-          <input type="search" class="suspenso-filtro" data-filtro="tipo" placeholder="Procurar tipo" aria-label="Procurar em tipo de norma" autocomplete="off">
-          <div class="marcas-opcoes" data-marcas="tipo" role="group" aria-labelledby="rot-tipo"></div>
-        </div>
-      </div>
-      <label class="campo">Número da norma<input id="num" type="text" inputmode="numeric" autocomplete="off"></label>
-      <div class="suspenso" data-lista="ass">
-        <span class="suspenso-rotulo" id="rot-ass">Assunto</span>
-        <button type="button" class="suspenso-botao" aria-expanded="false" aria-controls="painel-ass" aria-labelledby="rot-ass valor-ass">
-          <span class="suspenso-valor" id="valor-ass">Todos</span><span class="suspenso-seta" aria-hidden="true"></span>
-        </button>
-        <div class="suspenso-painel" id="painel-ass" hidden>
-          <input type="search" class="suspenso-filtro" data-filtro="ass" placeholder="Procurar assunto" aria-label="Procurar em assunto" autocomplete="off">
-          <div class="marcas-opcoes" data-marcas="ass" role="group" aria-labelledby="rot-ass"></div>
-        </div>
-      </div>
-      <div class="suspenso" data-lista="org">
-        <span class="suspenso-rotulo" id="rot-org">Órgão</span>
-        <button type="button" class="suspenso-botao" aria-expanded="false" aria-controls="painel-org" aria-labelledby="rot-org valor-org">
-          <span class="suspenso-valor" id="valor-org">Todos</span><span class="suspenso-seta" aria-hidden="true"></span>
-        </button>
-        <div class="suspenso-painel" id="painel-org" hidden>
-          <input type="search" class="suspenso-filtro" data-filtro="org" placeholder="Procurar órgão" aria-label="Procurar em órgão" autocomplete="off">
-          <div class="marcas-opcoes" data-marcas="org" role="group" aria-labelledby="rot-org"></div>
-        </div>
-      </div>
-      <div class="suspenso" data-lista="pal">
-        <span class="suspenso-rotulo" id="rot-pal">Palavra-chave</span>
-        <button type="button" class="suspenso-botao" aria-expanded="false" aria-controls="painel-pal" aria-labelledby="rot-pal valor-pal">
-          <span class="suspenso-valor" id="valor-pal">Todos</span><span class="suspenso-seta" aria-hidden="true"></span>
-        </button>
-        <div class="suspenso-painel" id="painel-pal" hidden>
-          <input type="search" class="suspenso-filtro" data-filtro="pal" placeholder="Procurar palavra-chave" aria-label="Procurar em palavra-chave" autocomplete="off">
-          <div class="marcas-opcoes" data-marcas="pal" role="group" aria-labelledby="rot-pal"></div>
-        </div>
-      </div>
-      <div class="anos">
-        <label class="campo">Ano, de<input id="de" type="text" inputmode="numeric" maxlength="4" autocomplete="off"></label>
-        <label class="campo">até<input id="ate" type="text" inputmode="numeric" maxlength="4" autocomplete="off"></label>
-      </div>
-    </aside>
-
-    <section class="resultados" aria-label="Resultados">
-      <div class="res-barra">
-        <button type="button" class="btn-fraco filtros-abre" id="filtrosAbre" aria-controls="filtros" aria-expanded="false">
-          Filtros <span class="qtd" id="qtdFiltros" hidden></span>
-        </button>
-        <p id="total" aria-live="polite"></p>
-        <label class="ordem">Ordenar por
-          <select id="ordem">
-            <option value="rel">Relevância</option>
-            <option value="rec">Mais recentes</option>
-            <option value="ant">Mais antigas</option>
-            <option value="tit">Título</option>
-          </select>
-        </label>
-      </div>
-      <div id="ativos" class="ativos"></div>
-      <div id="aviso"></div>
-      <div id="lista" class="lista"></div>
-      <button type="button" class="btn-fraco mais" id="mais" hidden></button>
-    </section>
-  </div>
+    </div>
+  </div></section>
 </main>
+<div class="ms-portais"><div class="ms-env">
+  <strong>Outros portais da SPU</strong>
+  <a href="https://geoportal-spunet.gestao.gov.br/#">GeoPortal SPU</a>
+  <a href="https://www.gov.br/gestao/pt-br/assuntos/patrimonio-da-uniao">Portal da SPU</a>
+</div></div>
+<footer class="ms-rodape"><div class="ms-env">
+  <div><img src="https://memoria-spu.dthspu.sistema.gov.br/wp-content/uploads/2026/10/Logo-branco-menor-480x59.png" alt="MemóriaSPU"><p>Base de Conhecimento e Memória Institucional da Secretaria do Patrimônio da União.</p></div>
+  <div><h2>Acervos</h2><ul>
+    <li><a href="https://memoria-spu.gestao.gov.br/acervo-historico/">Acervo Histórico</a></li>
+    <li><a href="index.html#repositorio-institucional">Repositório Institucional</a></li>
+    <li><a href="https://memoria-spu.gestao.gov.br/exposicoes/">Exposições</a></li></ul></div>
+  <div><h2>Recursos</h2><ul>
+    <li><a href="https://memoria-spu.gestao.gov.br/glossario-spu/">Glossário patrimonial</a></li>
+    <li><a href="https://spu-projetoseprocessos.github.io/SPUProcessos/">Catálogo de processos</a></li>
+    <li><a href="https://spu-projetoseprocessos.github.io/cade-catalogo-solucoes-spu/">Soluções digitais</a></li></ul></div>
+  <div><h2>Institucional</h2><ul>
+    <li><a href="https://memoria-spu.gestao.gov.br/sobre-o-memoria-spu/">Sobre o MemóriaSPU</a></li>
+    <li><a href="https://memoria-spu.gestao.gov.br/perguntas-frequentes/">Perguntas frequentes</a></li>
+    <li><a href="https://memoria-spu.gestao.gov.br/termos-de-uso/">Termos de uso</a></li></ul></div>
+  
+</div></footer>
+<script>
+  document.addEventListener('click', e => {
+    document.querySelectorAll('.ms-menu details[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; });
+  });
+</script>
 
-<dialog class="epp" id="ajuda" aria-labelledby="ajudaTitulo">
-  <div class="dlg-topo">
-    <span class="titulo" id="ajudaTitulo">Como pesquisar</span>
-    <button type="button" class="fechar" id="ajudaFecha" aria-label="Fechar">&times;</button>
-  </div>
-  <div class="dlg-corpo prosa">
-    <ul class="ajuda">
-      <li>A lista muda <b>enquanto você digita</b>. Não precisa apertar Enter.</li>
-      <li><b>Acento e maiúscula não importam</b>: «cessao» acha «Cessão».</li>
-      <li><b>Plural e singular</b> dão no mesmo: «cessões» acha «cessão».</li>
-      <li>A última palavra <b>se completa</b>: «afor» acha «aforamento»; «96» acha a norma 9.636.</li>
-      <li>Um <b>erro de digitação</b> é tolerado em palavras de cinco letras ou mais.</li>
-      <li><b>Siglas</b> funcionam: CUEM, CDRU, RIP, LPM, Reurb, IN, DL e outras.</li>
-      <li>São mostradas as normas com <b>todas</b> as palavras. Se nenhuma tiver todas, aparecem as que têm algumas, com aviso.</li>
-      <li>Para uma <b>expressão exata</b>, use aspas: «"terreno de marinha"».</li>
-      <li>Pesam mais as palavras no <b>título</b>, depois na <b>ementa</b>, no <b>assunto</b> e nas <b>palavras-chave</b>. Normas revogadas aparecem, mas abaixo das vigentes.</li>
-      <li>A busca também olha um <b>resumo de cada norma</b>, feito por inteligência artificial e ainda não revisado. O resumo não é exibido; quando é ele que acha a norma, o cartão avisa.</li>
-      <li>O endereço da página guarda a busca e os filtros: copie e envie o link.</li>
-    </ul>
-    <p class="dica">As normas vêm da coleção Legislação e Normativos do MemóriaSPU, lida uma vez por dia. O título de cada norma leva à ficha completa no MemóriaSPU.</p>
-  </div>
-</dialog>
-
-<footer class="rodape">
-  <div class="env">
-    <span class="credito"><small>Desenvolvido por</small><b>CGGES — Escritório de Processos</b>Secretaria do Patrimônio da União</span>
-    <span class="fonte-dados" id="fonteDados"></span>
-  </div>
-</footer>
-
-<script src="dados/normas.js"></script>
-<script src="dados/situacao.js"></script>
-<script src="assets/busca.js"></script>
 </body>
 </html>

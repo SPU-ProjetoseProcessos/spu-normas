@@ -1,9 +1,13 @@
-# SPU Normas
+# Legislação e normativos – MemóriaSPU (protótipo)
 
-Busca nas normas da coleção **Legislação e Normativos** do [MemóriaSPU](https://memoria-spu.gestao.gov.br/),
-com resultado enquanto se digita, filtros e as relações entre normas.
+Protótipo de como ficaria a busca nas normas da coleção **Legislação e normativos** como parte do
+[MemóriaSPU](https://memoria-spu.gestao.gov.br/), no visual do próprio site: a página inicial
+(`index.html`), a página da coleção com busca enquanto se digita, filtros e relações entre normas
+(`legislacao.html`) e a situação dos dados (`situacao.html`).
 
 Página: https://spu-projetoseprocessos.github.io/spu-normas/
+
+O repositório se chamava SPU Normas; o nome saiu da interface em 17/12/2026.
 
 ## Como funciona
 

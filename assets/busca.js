@@ -309,7 +309,7 @@ function ligadas(ids) {
 }
 function cartao(n, r, peloResumo) {
   const titulo = destacar(n.t, r);
-  const meta = [n.tipo, n.da ? 'assinada em ' + dataBR(n.da) : '', n.orgTxt].filter(Boolean).map(esc).join('<span aria-hidden="true"> · </span>');
+  const meta = n.orgTxt ? esc(n.orgTxt) : '';   // tipo e data já estão no título (Juarez, 17/12/2026); fica o órgão
   const assunto = n.ass.length ? '<div class="norma-ass"><span class="rot">Assunto</span><div>' + n.ass.map(c =>
       '<span class="caminho">' + c.map((seg, i) => '<button type="button" class="btn-texto" data-ass="' + esc(c.slice(0, i + 1).join(SEP)) +
         '" title="Filtrar por este assunto">' + destacar(seg, r) + '</button>').join('<span class="sep" aria-hidden="true"> › </span>') + '</span>'
@@ -452,7 +452,7 @@ function rodape(dados, sit) {
   const pend = sit && sit.resumos ? (sit.resumos.sem || []).length : 0;
   const aConferir = sit && Array.isArray(sit.incoerencias) ? sit.incoerencias.reduce((s, i) => s + (i.normas || []).length, 0) : 0;
   const falhou = sit && sit.falha;
-  html += ' <a href="situacao.html" class="situacao-link' + (falhou ? ' falha' : '') + '">Situação dos dados</a>';
+  html += ' <a href="' + esc(document.body.dataset.situacao || 'situacao.html') + '" class="situacao-link' + (falhou ? ' falha' : '') + '">Situação dos dados</a>';
   const notas = [falhou ? 'a última leitura falhou' : '', pend ? pend + ' sem resumo' : '', aConferir ? aConferir + ' pontos a conferir' : ''].filter(Boolean);
   if (notas.length) html += ' <span class="lembrete">(' + esc(notas.join(' · ')) + ')</span>';
   $('fonteDados').innerHTML = html;
