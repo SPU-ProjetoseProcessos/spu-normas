@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPU Normas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Raleway:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="epp.css">
+<link rel="stylesheet" href="assets/pagina.css">
+<script src="assets/tema.js"></script>
+</head>
+<body>
+
+<header class="topo">
+  <div class="env">
+    <a class="marca" href="./">
+      <span class="marca-nome"><b>SPU</b><span>Normas</span></span>
+      <span class="marca-barras" aria-hidden="true">
+        <i style="height:9px;background:var(--marca-1)"></i>
+        <i style="height:15px;background:var(--marca-2)"></i>
+        <i style="height:20px;background:var(--marca-3)"></i>
+        <i style="height:13px;background:var(--marca-4)"></i>
+        <i style="height:7px;background:var(--marca-1)"></i>
+      </span>
+    </a>
+    <div class="modulo">
+      <strong>Legislação Patrimonial da União</strong>
+      <span>Secretaria do Patrimônio da União</span>
+    </div>
+    <div class="acoes-topo">
+      <button type="button" class="btn-topo" id="ajudaAbre">Como pesquisar</button>
+      <div class="tema" role="group" aria-label="Tema">
+        <button type="button" data-tema="light" aria-pressed="false">Claro</button>
+        <button type="button" data-tema="dark" aria-pressed="false">Escuro</button>
+        <button type="button" data-tema="auto" aria-pressed="true">Sistema</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="env">
+  <form class="busca cartao" id="form" role="search">
+    <label for="q" class="busca-rotulo">Pesquisar nas normas da SPU</label>
+    <div class="busca-caixa">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" autocomplete="off" spellcheck="false"
+             placeholder="Ex.: cessão de uso, 9.636, CUEM, inscrição de ocupação">
+      <button type="button" id="limparBusca" class="busca-limpar" aria-label="Limpar a busca" hidden>&times;</button>
+    </div>
+    <fieldset class="busca-onde">
+      <legend>Buscar em</legend>
+      <label><input type="radio" name="campo" value="" checked> Tudo</label>
+      <label><input type="radio" name="campo" value="t"> Título</label>
+      <label><input type="radio" name="campo" value="e"> Ementa</label>
+      <label><input type="radio" name="campo" value="ass"> Assunto</label>
+    </fieldset>
+  </form>
+
+  <p id="carregando" class="carregando">Carregando as normas…</p>
+
+  <div class="layout" id="pagina" hidden>
+    <aside class="filtros cartao" id="filtros" aria-label="Filtros">
+      <div class="filtros-topo">
+        <h2>Filtros</h2>
+        <button type="button" class="btn-texto" id="limparFiltros" hidden>Limpar filtros</button>
+      </div>
+      <fieldset class="marcas" id="sit"><legend>Situação</legend><div class="marcas-opcoes aberta" data-marcas="sit"></div></fieldset>
+      <div class="suspenso" data-lista="tipo">
+        <span class="suspenso-rotulo" id="rot-tipo">Tipo de norma</span>
+        <button type="button" class="suspenso-botao" aria-expanded="false" aria-controls="painel-tipo" aria-labelledby="rot-tipo valor-tipo">
+          <span class="suspenso-valor" id="valor-tipo">Todos</span><span class="suspenso-seta" aria-hidden="true"></span>
+        </button>
+        <div class="suspenso-painel" id="painel-tipo" hidden>
+          <input type="search" class="suspenso-filtro" data-filtro="tipo" placeholder="Procurar tipo" aria-label="Procurar em tipo de norma" autocomplete="off">
+          <div class="marcas-opcoes" data-marcas="tipo" role="group" aria-labelledby="rot-tipo"></div>
+        </div>
+      </div>
+      <label class="campo">Número da norma<input id="num" type="text" inputmode="numeric" autocomplete="off"></label>
+      <div class="suspenso" data-lista="ass">
+        <span class="suspenso-rotulo" id="rot-ass">Assunto</span>
+        <button type="button" class="suspenso-botao" aria-expanded="false" aria-controls="painel-ass" aria-labelledby="rot-ass valor-ass">
+          <span class="suspenso-valor" id="valor-ass">Todos</span><span class="suspenso-seta" aria-hidden="true"></span>
+        </button>
+        <div class="suspenso-painel" id="painel-ass" hidden>
+          <input type="search" class="suspenso-filtro" data-filtro="ass" placeholder="Procurar assunto" aria-label="Procurar em assunto" autocomplete="off">
+          <div class="marcas-opcoes" data-marcas="ass" role="group" aria-labelledby="rot-ass"></div>
+        </div>
+      </div>
+      <div class="suspenso" data-lista="org">
+        <span class="suspenso-rotulo" id="rot-org">Órgão</span>
+        <button type="button" class="suspenso-botao" aria-expanded="false" aria-controls="painel-org" aria-labelledby="rot-org valor-org">
+          <span class="suspenso-valor" id="valor-org">Todos</span><span class="suspenso-seta" aria-hidden="true"></span>
+        </button>
+        <div class="suspenso-painel" id="painel-org" hidden>
+          <input type="search" class="suspenso-filtro" data-filtro="org" placeholder="Procurar órgão" aria-label="Procurar em órgão" autocomplete="off">
+          <div class="marcas-opcoes" data-marcas="org" role="group" aria-labelledby="rot-org"></div>
+        </div>
+      </div>
+      <div class="suspenso" data-lista="pal">
+        <span class="suspenso-rotulo" id="rot-pal">Palavra-chave</span>
+        <button type="button" class="suspenso-botao" aria-expanded="false" aria-controls="painel-pal" aria-labelledby="rot-pal valor-pal">
+          <span class="suspenso-valor" id="valor-pal">Todos</span><span class="suspenso-seta" aria-hidden="true"></span>
+        </button>
+        <div class="suspenso-painel" id="painel-pal" hidden>
+          <input type="search" class="suspenso-filtro" data-filtro="pal" placeholder="Procurar palavra-chave" aria-label="Procurar em palavra-chave" autocomplete="off">
+          <div class="marcas-opcoes" data-marcas="pal" role="group" aria-labelledby="rot-pal"></div>
+        </div>
+      </div>
+      <div class="anos">
+        <label class="campo">Ano, de<input id="de" type="text" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+        <label class="campo">até<input id="ate" type="text" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+      </div>
+    </aside>
+
+    <section class="resultados" aria-label="Resultados">
+      <div class="res-barra">
+        <button type="button" class="btn-fraco filtros-abre" id="filtrosAbre" aria-controls="filtros" aria-expanded="false">
+          Filtros <span class="qtd" id="qtdFiltros" hidden></span>
+        </button>
+        <p id="total" aria-live="polite"></p>
+        <label class="ordem">Ordenar por
+          <select id="ordem">
+            <option value="rel">Relevância</option>
+            <option value="rec">Mais recentes</option>
+            <option value="ant">Mais antigas</option>
+            <option value="tit">Título</option>
+          </select>
+        </label>
+      </div>
+      <div id="ativos" class="ativos"></div>
+      <div id="aviso"></div>
+      <div id="lista" class="lista"></div>
+      <button type="button" class="btn-fraco mais" id="mais" hidden></button>
+    </section>
+  </div>
+</main>
+
+<dialog class="epp" id="ajuda" aria-labelledby="ajudaTitulo">
+  <div class="dlg-topo">
+    <span class="titulo" id="ajudaTitulo">Como pesquisar</span>
+    <button type="button" class="fechar" id="ajudaFecha" aria-label="Fechar">&times;</button>
+  </div>
+  <div class="dlg-corpo prosa">
+    <ul class="ajuda">
+      <li>A lista muda <b>enquanto você digita</b>. Não precisa apertar Enter.</li>
+      <li><b>Acento e maiúscula não importam</b>: «cessao» acha «Cessão».</li>
+      <li><b>Plural e singular</b> dão no mesmo: «cessões» acha «cessão».</li>
+      <li>A última palavra <b>se completa</b>: «afor» acha «aforamento»; «96» acha a norma 9.636.</li>
+      <li>Um <b>erro de digitação</b> é tolerado em palavras de cinco letras ou mais.</li>
+      <li><b>Siglas</b> funcionam: CUEM, CDRU, RIP, LPM, Reurb, IN, DL e outras.</li>
+      <li>São mostradas as normas com <b>todas</b> as palavras. Se nenhuma tiver todas, aparecem as que têm algumas, com aviso.</li>
+      <li>Para uma <b>expressão exata</b>, use aspas: «"terreno de marinha"».</li>
+      <li>Pesam mais as palavras no <b>título</b>, depois na <b>ementa</b>, no <b>assunto</b> e nas <b>palavras-chave</b>. Normas revogadas aparecem, mas abaixo das vigentes.</li>
+      <li>A busca também olha um <b>resumo de cada norma</b>, feito por inteligência artificial e ainda não revisado. O resumo não é exibido; quando é ele que acha a norma, o cartão avisa.</li>
+      <li>O endereço da página guarda a busca e os filtros: copie e envie o link.</li>
+    </ul>
+    <p class="dica">As normas vêm da coleção Legislação e Normativos do MemóriaSPU, lida uma vez por dia. O título de cada norma leva à ficha completa no MemóriaSPU.</p>
+  </div>
+</dialog>
+
+<footer class="rodape">
+  <div class="env">
+    <span class="credito"><small>Desenvolvido por</small><b>CGGES — Escritório de Processos</b>Secretaria do Patrimônio da União</span>
+    <span class="fonte-dados" id="fonteDados"></span>
+  </div>
+</footer>
+
+<script src="dados/normas.js"></script>
+<script src="dados/situacao.js"></script>
+<script src="assets/busca.js"></script>
+</body>
+</html>

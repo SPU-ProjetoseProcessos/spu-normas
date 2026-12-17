@@ -1,0 +1,338 @@
+/* =====================================================================
+   epp.css — a identidade visual das ferramentas do Escritório de Processos
+   CGGES — Secretaria do Patrimônio da União
+
+   Este arquivo é a versão executável do DESIGN.md que está ao lado. Quando os
+   dois discordarem, vale este: documento a pessoa esquece de ler, CSS o
+   navegador obedece.
+
+   Escrito em 25/11/2026, a partir do que as ferramentas já faziam. Os valores
+   não foram inventados: saíram do SPUProcessos, do SPUOrganograma, do Cadê? e
+   da Home EPP, e os cinzas e as cores de situação foram escolhidos por medida
+   de contraste, não por gosto. Ver a tabela no DESIGN.md.
+
+   COMO USAR
+     <link rel="stylesheet" href="epp.css">
+   antes do seu próprio <style>. Depois use os tokens, nunca o código da cor:
+     color: var(--tinta);   e não   color: #1c1c1c;
+
+   O arquivo traz os tokens, a base (corpo, links, foco) e os componentes que
+   se repetem em toda ferramenta: cabeçalho, rodapé, botão, tabela, cartão,
+   diálogo e estado vazio. O que é específico de uma ferramenta fica nela.
+   ===================================================================== */
+
+
+/* ---------------------------------------------------------------------
+   1. TOKENS — tema claro
+   Todo token tem par no tema escuro, mais abaixo. Token sem par é token
+   que some no escuro: não crie nenhum.
+   --------------------------------------------------------------------- */
+:root {
+  /* superfícies e texto */
+  --fundo: #f0f2f5;        /* o fundo da página */
+  --papel: #ffffff;        /* o fundo de cartão, tabela, cabeçalho, diálogo */
+  --papel-2: #f0f2f5;      /* faixa dentro do papel: cabeçalho de tabela, aviso */
+  --zebra: #fbfcfd;        /* linha alternada da tabela */
+  --tinta: #1c1c1c;        /* o texto */
+  --tinta-fraca: #5a6068;  /* o texto secundário — 5,66:1 no fundo, passa AA */
+
+  /* a marca */
+  --marca: #1b2b85;        /* azul do Glossário do MemóriaSPU — título e ação */
+  --marca-clara: #5992ed;  /* foco, realce, link sobre fundo escuro */
+  --marca-fraca: #e8f0ff;  /* faixa de destaque, fundo de botão em repouso */
+  --marca-tinta: #ffffff;  /* o texto sobre --marca */
+  --marca-escura: #121d5e; /* o botão principal sob o cursor */
+
+  /* linhas */
+  --linha: #e2e6ec;        /* a borda de tudo */
+  --linha-forte: #c4ccd6;  /* a borda de campo de formulário */
+
+  /* situação — valores medidos: todos passam AA sobre --papel */
+  --ok: #168821;           /* 4,59:1 — verde do gov.br */
+  --ok-fraca: #e7f6e9;
+  --atencao: #9a6700;      /* 4,87:1 */
+  --atencao-fraca: #fdf3dd;
+  --alarme: #b23b30;       /* 5,90:1 */
+  --alarme-fraca: #fbeae8;
+  --neutro: #5b6572;       /* o que não tem estado: vazio, desligado, a definir */
+  --neutro-fraca: #eef0f4;
+  --vazio: #d7dbe3;        /* o traço do que não existe: travessão, barra vazia */
+
+  /* tipos de processo — herdado do catálogo, usado onde houver essa divisão */
+  --fin: #1b2b85;          /* finalístico */
+  --sup: #a4601a;          /* suporte */
+
+  /* as quatro barrinhas da marca, iguais em toda ferramenta e nos dois temas */
+  --marca-1: #1351b4; --marca-2: #2e9e4f; --marca-3: #f2b705; --marca-4: #e8771f;
+
+  --sombra: 0 1px 2px rgb(15 19 34 / .06), 0 8px 24px -16px rgb(12 50 111 / .35);
+  --sombra-modal: 0 24px 64px -16px rgb(12 50 111 / .45), 0 4px 12px rgb(0 0 0 / .12);
+
+  --fonte-ui: "Raleway", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fonte-titulo: "Raleway", system-ui, -apple-system, sans-serif;
+  --fonte-codigo: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --raio: 8px;             /* botão, campo, pílula */
+  --raio-cartao: 12px;     /* cartão e diálogo */
+  --larg-max: 1280px;      /* a largura do miolo */
+  --goteira: 16px;         /* o respiro na borda da tela, no celular */
+
+  color-scheme: light;
+}
+
+/* Apelidos do vocabulário antigo, para uma página existente adotar este
+   arquivo sem ser reescrita. Em página nova, não use: estão aqui para morrer. */
+:root {
+  --bg: var(--fundo);
+  --surface: var(--papel);
+  --surface-2: var(--papel-2);
+  --fg: var(--tinta);
+  --fg-muted: var(--tinta-fraca);
+  --accent: var(--marca);
+  --accent-claro: var(--marca-clara);
+  --accent-soft: var(--marca-fraca);
+  --accent-fg: var(--marca-tinta);
+  --accent-escuro: var(--marca-escura);
+  --border: var(--linha);
+  --border-forte: var(--linha-forte);
+  --meio: var(--atencao);
+  --off: var(--neutro);
+}
+
+
+/* ---------------------------------------------------------------------
+   2. TOKENS — tema escuro
+   Dois guardas: o do sistema (que [data-theme="light"] desliga) e o manual.
+   --------------------------------------------------------------------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fundo: #0f1322; --papel: #171c2e; --papel-2: #1f2639; --zebra: #1a2032;
+    --tinta: #e9ecf5; --tinta-fraca: #99a1b8;
+    --marca: #b3c9f7; --marca-clara: #8fb0f2; --marca-fraca: #1a2244;
+    --marca-tinta: #0d1430; --marca-escura: #d6e3fb;
+    --linha: #2a3146; --linha-forte: #3c445d;
+    --ok: #7fd08a; --ok-fraca: #16281b;
+    --atencao: #e0a05c; --atencao-fraca: #2d2415;
+    --alarme: #e07a6e; --alarme-fraca: #2e1a18;
+    --neutro: #99a1b8; --neutro-fraca: #1f2639;
+    --vazio: #2a3146;
+    --fin: #8fb0f2; --sup: #e0a05c;
+    --sombra: 0 1px 2px rgb(0 0 0 / .45), 0 8px 24px -16px rgb(0 0 0 / .85);
+    --sombra-modal: 0 24px 64px -16px rgb(0 0 0 / .8), 0 4px 12px rgb(0 0 0 / .5);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --fundo: #0f1322; --papel: #171c2e; --papel-2: #1f2639; --zebra: #1a2032;
+  --tinta: #e9ecf5; --tinta-fraca: #99a1b8;
+  --marca: #b3c9f7; --marca-clara: #8fb0f2; --marca-fraca: #1a2244;
+  --marca-tinta: #0d1430; --marca-escura: #d6e3fb;
+  --linha: #2a3146; --linha-forte: #3c445d;
+  --ok: #7fd08a; --ok-fraca: #16281b;
+  --atencao: #e0a05c; --atencao-fraca: #2d2415;
+  --alarme: #e07a6e; --alarme-fraca: #2e1a18;
+  --neutro: #99a1b8; --neutro-fraca: #1f2639;
+  --vazio: #2a3146;
+  --fin: #8fb0f2; --sup: #e0a05c;
+  --sombra: 0 1px 2px rgb(0 0 0 / .45), 0 8px 24px -16px rgb(0 0 0 / .85);
+  --sombra-modal: 0 24px 64px -16px rgb(0 0 0 / .8), 0 4px 12px rgb(0 0 0 / .5);
+  color-scheme: dark;
+}
+
+
+/* ---------------------------------------------------------------------
+   3. BASE
+   --------------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--tinta);
+  font: 15px/1.55 var(--fonte-ui);
+  -webkit-text-size-adjust: 100%;
+}
+
+img, svg { max-width: 100%; }
+[hidden] { display: none !important; }
+
+a { color: var(--marca); text-underline-offset: 3px; }
+
+/* O foco é visível sempre. Nunca remover sem pôr outro no lugar. */
+:is(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--marca-clara);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* O miolo da página: uma largura só, e a goteira que o celular exige. */
+.env {
+  max-width: var(--larg-max);
+  margin-inline: auto;
+  padding-left: max(var(--goteira), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--goteira), env(safe-area-inset-right, 0px));
+}
+
+/* Texto corrido não passa de 70 caracteres: linha longa é linha que se perde. */
+.prosa { max-width: 70ch; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+
+/* ---------------------------------------------------------------------
+   4. CABEÇALHO — o mesmo em toda ferramenta
+   Marca à esquerda, nome do módulo, ações à direita.
+   --------------------------------------------------------------------- */
+header.topo {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 15;
+  background: var(--papel);
+  border-bottom: 1px solid var(--linha);
+}
+header.topo .env { display: flex; align-items: center; gap: 16px; padding-block: 12px; flex-wrap: wrap; }
+
+.marca { display: flex; align-items: center; gap: 11px; min-width: 0;
+         background: none; border: 0; padding: 0; font: inherit; cursor: pointer; text-decoration: none; }
+.marca-nome { font-family: var(--fonte-titulo); font-size: 23px; line-height: 1.1;
+              letter-spacing: -.02em; white-space: nowrap; }
+.marca-nome b { font-weight: 700; color: var(--tinta); }
+.marca-nome span { font-weight: 400; color: var(--marca); }
+
+/* As cinco barrinhas. Alturas 9-15-20-13-7, nesta ordem, sempre. */
+.marca-barras { display: flex; align-items: flex-end; gap: 2px; height: 20px; flex: none; }
+.marca-barras i { width: 3px; border-radius: 1px; display: block; }
+
+.modulo { padding-left: 16px; border-left: 1px solid var(--linha); min-width: 0; }
+.modulo strong { display: block; font-size: 15px; font-weight: 600; line-height: 1.25; }
+.modulo span { display: block; font-size: 12.5px; color: var(--tinta-fraca); line-height: 1.3; }
+
+.acoes-topo { margin-left: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+
+/* ---------------------------------------------------------------------
+   5. BOTÕES
+   Um botão cheio por tela — o principal. O resto é contorno ou texto.
+   --------------------------------------------------------------------- */
+.btn, .btn-forte, .btn-fraco, .btn-topo {
+  display: inline-flex; align-items: center; gap: 7px;
+  font: inherit; font-weight: 600; border-radius: var(--raio);
+  cursor: pointer; text-decoration: none; white-space: nowrap;
+}
+.btn svg, .btn-forte svg, .btn-fraco svg, .btn-topo svg { width: 16px; height: 16px; flex: none; }
+
+/* o principal: um por tela */
+.btn-forte { font-size: 15px; padding: 10px 18px;
+             color: var(--marca-tinta); background: var(--marca); border: 1px solid var(--marca); }
+.btn-forte:hover { background: var(--marca-escura); border-color: var(--marca-escura); }
+
+/* o secundário */
+.btn-fraco { font-size: 14px; padding: 8px 15px;
+             color: var(--marca); background: var(--papel); border: 1px solid var(--marca); }
+.btn-fraco:hover { background: var(--marca-fraca); }
+
+/* o do cabeçalho: sem borda, só o realce no cursor */
+.btn-topo { font-size: 14px; font-weight: 500; padding: 7px 11px;
+            color: var(--marca); background: none; border: 0; }
+.btn-topo:hover { background: var(--marca-fraca); }
+
+/* o terceiro nível: texto sublinhado, para "limpar filtros" e afins */
+.btn-texto { font: inherit; font-size: 13.5px; color: var(--marca);
+             background: none; border: 0; padding: 0; cursor: pointer;
+             text-decoration: underline; text-underline-offset: 3px; }
+.btn-texto:disabled { color: var(--tinta-fraca); cursor: default; text-decoration: none; }
+
+:is(.btn, .btn-forte, .btn-fraco, .btn-topo):disabled { opacity: .5; cursor: default; }
+
+
+/* ---------------------------------------------------------------------
+   6. CARTÃO E TABELA
+   --------------------------------------------------------------------- */
+.cartao { background: var(--papel); border: 1px solid var(--linha);
+          border-radius: var(--raio-cartao); box-shadow: var(--sombra); }
+
+table { width: 100%; border-collapse: collapse; }
+thead th { text-align: left; padding: 11px 14px;
+           background: var(--papel-2); border-bottom: 1px solid var(--linha);
+           font-size: 12px; font-weight: 700; letter-spacing: .06em;
+           text-transform: uppercase; color: var(--tinta-fraca); white-space: nowrap; }
+tbody tr { border-bottom: 1px solid var(--linha); }
+tbody tr:nth-child(even) { background: var(--zebra); }
+td { padding: 12px 14px; font-size: 14.5px; vertical-align: middle; }
+
+/* A marca de situação: bolinha e palavra. Nunca a cor sozinha. */
+.situacao { display: inline-flex; align-items: center; gap: 6px;
+            font-size: 13px; font-weight: 600; white-space: nowrap; }
+.situacao i { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+
+/* A pílula, para quando a situação precisa de mais peso que a bolinha. */
+.pilula { display: inline-flex; align-items: center; gap: 6px;
+          font-size: 12.5px; font-weight: 700; border-radius: 999px; padding: 3px 10px; }
+.pilula.ok      { color: var(--ok);      background: var(--ok-fraca); }
+.pilula.atencao { color: var(--atencao); background: var(--atencao-fraca); }
+.pilula.alarme  { color: var(--alarme);  background: var(--alarme-fraca); }
+.pilula.neutro  { color: var(--neutro);  background: var(--neutro-fraca); }
+
+
+/* ---------------------------------------------------------------------
+   7. FORMULÁRIO
+   --------------------------------------------------------------------- */
+.campo { display: flex; flex-direction: column; gap: 6px;
+         font-size: 13px; font-weight: 700; color: var(--tinta-fraca); }
+.campo :is(input, select, textarea) {
+  font: inherit; font-size: 15.5px; font-weight: 400; color: var(--tinta);
+  background: var(--papel); border: 1px solid var(--linha-forte);
+  border-radius: var(--raio); padding: 10px 12px; width: 100%;
+}
+.campo textarea { min-height: 110px; resize: vertical; line-height: 1.5; }
+.dica { font-size: 13px; font-weight: 400; color: var(--tinta-fraca); margin: 0; }
+
+/* O erro diz o que fazer, não o que falhou. Cor e texto, nunca cor sozinha. */
+.erro { font-size: 14.5px; font-weight: 600; color: var(--alarme);
+        background: var(--alarme-fraca); border-radius: var(--raio); padding: 11px 13px; margin: 0; }
+
+
+/* ---------------------------------------------------------------------
+   8. DIÁLOGO
+   --------------------------------------------------------------------- */
+dialog.epp {
+  width: min(600px, calc(100% - 20px)); max-height: calc(100vh - 40px); padding: 0;
+  background: var(--papel); color: var(--tinta);
+  border: 1px solid var(--linha); border-radius: var(--raio-cartao);
+  box-shadow: var(--sombra-modal);
+}
+dialog.epp::backdrop { background: rgb(15 23 42 / .58); }
+dialog.epp .dlg-topo {
+  display: flex; align-items: center; gap: 12px; padding: 17px 22px;
+  border-bottom: 1px solid var(--linha);
+  position: sticky; top: 0; background: var(--papel);
+  border-radius: var(--raio-cartao) var(--raio-cartao) 0 0;
+}
+dialog.epp .dlg-topo .titulo { flex: 1; font-family: var(--fonte-titulo); font-size: 18px; font-weight: 700; }
+dialog.epp .dlg-topo .fechar { width: 32px; height: 32px; font: inherit; font-size: 22px; line-height: 1;
+  color: var(--tinta-fraca); background: none; border: 0; border-radius: 6px; cursor: pointer; }
+dialog.epp .dlg-topo .fechar:hover { background: var(--papel-2); }
+dialog.epp .dlg-corpo { padding: 18px 22px 22px; display: flex; flex-direction: column; gap: 14px; }
+
+
+/* ---------------------------------------------------------------------
+   9. ESTADO VAZIO
+   Vazio não é erro: diz o que houve e oferece a saída.
+   --------------------------------------------------------------------- */
+.vazio { padding: 40px 24px 44px; text-align: center; }
+.vazio strong { display: block; font-size: 18px; margin-bottom: 7px; }
+.vazio p { margin: 0 auto 18px; max-width: 46ch; font-size: 14.5px; color: var(--tinta-fraca); }
+
+
+/* ---------------------------------------------------------------------
+   10. RODAPÉ — a assinatura, obrigatória em toda ferramenta
+   --------------------------------------------------------------------- */
+footer.rodape { border-top: 1px solid var(--linha); background: var(--papel); margin-top: 32px; }
+footer.rodape .env { padding-block: 24px; display: flex; flex-wrap: wrap;
+  gap: 14px 24px; justify-content: space-between; align-items: baseline;
+  font-size: 13.5px; color: var(--tinta-fraca); }
+footer.rodape .credito small { display: block; font-size: 11.5px; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase; margin-bottom: 3px; }
+footer.rodape .credito b { display: block; font-size: 14px; font-weight: 700; color: var(--tinta); }

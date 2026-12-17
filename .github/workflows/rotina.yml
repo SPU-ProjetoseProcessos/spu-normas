@@ -1,0 +1,52 @@
+# Rotina diária do SPU Normas. No repositório, este arquivo fica em .github/workflows/rotina.yml.
+# Lê a coleção Legislação e Normativos do MemóriaSPU, grava os dados da página e, se a Situação dos dados mudou,
+# abre um aviso (issue), que o GitHub manda por e-mail. Decisões Q1 e Q8 da sabatina de 17/12/2026.
+name: Leitura diária do MemóriaSPU
+
+on:
+  schedule:
+    - cron: "0 9 * * *"   # 6h da manhã em Brasília
+  workflow_dispatch:       # botão "Run workflow", para rodar fora de hora
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: rotina
+  cancel-in-progress: false
+
+jobs:
+  ler:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Ler o MemóriaSPU
+        id: leitura
+        run: python3 -I rotina/ler_memoriaspu.py dados || echo "falhou=sim" >> "$GITHUB_OUTPUT"
+
+      - name: Gravar os dados
+        run: |
+          git config user.name "rotina SPU Normas"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dados/normas.json dados/normas.js dados/situacao.json dados/situacao.js
+          if git diff --cached --quiet; then echo "Nada mudou."; else git commit -m "Leitura diária do MemóriaSPU" && git push; fi
+
+      - name: Avisar, se a situação mudou
+        if: steps.leitura.outputs.avisos_mudaram == 'sim'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -I rotina/aviso.py dados/situacao.json "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}" > aviso.md
+          gh issue create --title "Situação dos dados mudou ($(TZ=America/Sao_Paulo date +%d/%m/%Y))" --body-file aviso.md
+
+      - name: Marcar a falha
+        if: steps.leitura.outputs.falhou == 'sim'
+        run: |
+          echo "A leitura do MemóriaSPU falhou; a página continua com os dados anteriores."
+          exit 1

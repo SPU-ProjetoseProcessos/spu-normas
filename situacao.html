@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Situação dos dados · SPU Normas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Raleway:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="epp.css">
+<link rel="stylesheet" href="assets/pagina.css">
+<script src="assets/tema.js"></script>
+<style>
+  .sit-titulo { font-size: 24px; margin: 4px 0 6px; }
+  .sit-sub { margin: 0 0 20px; color: var(--tinta-fraca); }
+  .sit-bloco { padding: 18px 20px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 10px; }
+  .sit-bloco h2 { font-size: 18px; margin: 0; }
+  .sit-bloco p { margin: 0; }
+  .sit-linha { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .sit-bloco details summary { cursor: pointer; font-weight: 600; color: var(--marca); }
+  .sit-bloco ol { margin: 8px 0 0; padding-left: 22px; font-size: 14px; display: flex; flex-direction: column; gap: 3px; }
+  .sit-item { border-top: 1px solid var(--linha); padding-top: 10px; }
+  .passos { margin: 0; padding-left: 22px; font-size: 14.5px; }
+  .num { font-family: var(--fonte-codigo); }
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="env">
+    <a class="marca" href="./">
+      <span class="marca-nome"><b>SPU</b><span>Normas</span></span>
+      <span class="marca-barras" aria-hidden="true">
+        <i style="height:9px;background:var(--marca-1)"></i>
+        <i style="height:15px;background:var(--marca-2)"></i>
+        <i style="height:20px;background:var(--marca-3)"></i>
+        <i style="height:13px;background:var(--marca-4)"></i>
+        <i style="height:7px;background:var(--marca-1)"></i>
+      </span>
+    </a>
+    <div class="modulo">
+      <strong>Legislação Patrimonial da União</strong>
+      <span>Secretaria do Patrimônio da União</span>
+    </div>
+    <div class="acoes-topo">
+      <a class="btn-topo" href="./">Voltar à busca</a>
+      <div class="tema" role="group" aria-label="Tema">
+        <button type="button" data-tema="light" aria-pressed="false">Claro</button>
+        <button type="button" data-tema="dark" aria-pressed="false">Escuro</button>
+        <button type="button" data-tema="auto" aria-pressed="true">Sistema</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="env">
+  <h1 class="sit-titulo">Situação dos dados</h1>
+  <p class="sit-sub prosa">O que a rotina diária conferiu na última leitura da coleção Legislação e Normativos do MemóriaSPU.</p>
+  <div id="conteudo"><p>Carregando…</p></div>
+</main>
+
+<footer class="rodape">
+  <div class="env">
+    <span class="credito"><small>Desenvolvido por</small><b>CGGES — Escritório de Processos</b>Secretaria do Patrimônio da União</span>
+  </div>
+</footer>
+
+<script src="dados/situacao.js"></script>
+<script>
+(function () {
+  'use strict';
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+  const endereco = x => typeof x === 'string' && /^https?:\/\//i.test(x) ? x : '';
+  const dataBR = d => /^\d{4}-\d{2}-\d{2}/.test(d || '') ? d.slice(8, 10) + '/' + d.slice(5, 7) + '/' + d.slice(0, 4) : '';
+  const quando = d => { const h = /T(\d{2}:\d{2})/.exec(d || ''); return dataBR(d) + (h ? ' às ' + h[1] : ''); };
+  const CAMPO = {rev: 'Revogada por', alt: 'Alterado por', reg: 'Regulamentada por'};
+  const item = n => '<li>' + (endereco(n.u) ? '<a href="' + esc(n.u) + '" target="_blank" rel="noopener">' + esc(n.t) + '</a>' : esc(n.t)) +
+    (n.campo ? ' <span class="sep">(' + esc(CAMPO[n.campo] || n.campo) + ' aponta para a ficha ' + esc(n.para) + ')</span>' : '') + '</li>';
+  const listaNormas = (ns, rotulo) => ns.length ? '<details><summary>' + esc(rotulo) + ' (' + ns.length + ')</summary><ol>' + ns.map(item).join('') + '</ol></details>' : '';
+  const pilula = (n, okTxt) => n ? '<span class="pilula atencao"><span class="num">' + n + '</span></span>' : '<span class="pilula ok">' + okTxt + '</span>';
+
+  const s = window.SPU_SITUACAO;
+  const alvo = document.getElementById('conteudo');
+  if (!s || !s.resumos) { alvo.innerHTML = '<p class="erro">Não foi possível ler a situação dos dados. Recarregue a página.</p>'; return; }
+
+  let h = '';
+  if (s.falha) h += '<p class="erro">A leitura de ' + esc(quando(s.falha.em)) + ' falhou: ' + esc(s.falha.erro) +
+    '. A busca continua com os dados da última leitura que deu certo' + (s.lido_em ? ', de ' + esc(quando(s.lido_em)) : '') + '.</p>';
+
+  h += '<section class="sit-bloco cartao"><h2>Leitura do MemóriaSPU</h2>' +
+    '<p>Última leitura completa: <b>' + esc(quando(s.lido_em) || 'nenhuma') + '</b>, com <b class="num">' + esc(s.total || 0) + '</b> normas publicadas.</p>' +
+    '<p class="dica">A coleção é lida uma vez por dia. Uma norma publicada, alterada ou retirada do MemóriaSPU aparece aqui na leitura seguinte.</p></section>';
+
+  const r = s.resumos, sem = r.sem || [];
+  h += '<section class="sit-bloco cartao"><div class="sit-linha"><h2>Resumos das normas</h2>' + pilula(sem.length, 'todas com resumo') + '</div>' +
+    '<p><b class="num">' + esc(r.com || 0) + '</b> de <b class="num">' + esc(s.total || 0) + '</b> normas têm resumo' +
+    (sem.length ? '; <b class="num">' + sem.length + '</b> não têm' : '') + '. Resumos feitos por inteligência artificial em ' + esc(dataBR(r.de) || '?') +
+    ', exportados do Indexador em ' + esc(dataBR(r.exportados_em) || '?') + '. Ainda não revisados pela equipe: entram na busca, mas não são exibidos.</p>' +
+    (sem.length ? '<p><b>Para atualizar:</b></p><ol class="passos"><li>gerar no Indexador o resumo das normas abaixo;</li>' +
+      '<li>exportar com <code>rotina/exportar_resumos.py</code>;</li><li>publicar o novo <code>dados/resumos.json</code>. A leitura seguinte já usa.</li></ol>' : '') +
+    listaNormas(sem, 'Normas sem resumo') + '</section>';
+
+  const inc = s.incoerencias || [];
+  const totalInc = inc.reduce((t, i) => t + (i.normas || []).length, 0);
+  h += '<section class="sit-bloco cartao"><div class="sit-linha"><h2>Pontos a conferir no MemóriaSPU</h2>' + pilula(totalInc, 'nada a conferir') + '</div>' +
+    '<p class="prosa">Fichas em que um campo contradiz outro. A correção é feita na ficha do MemóriaSPU, pela curadoria da coleção; esta página só aponta.</p>' +
+    inc.map(i => '<div class="sit-item"><div class="sit-linha">' + pilula((i.normas || []).length, 'nenhuma') + '<span>' + esc(i.titulo) + '</span></div>' +
+      listaNormas(i.normas || [], 'Ver as normas') + '</div>').join('') + '</section>';
+
+  alvo.innerHTML = h;
+})();
+</script>
+</body>
+</html>
